@@ -8,122 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#1d2433;
-    --muted:#5b6170;
-    --gold:#a8865a;
-    --gold-soft:#d9c7a7;
-    --paper:#fbf9f5;
-    --sand:#f3eee5;
-    --line:#e4dccd;
-    --serif-d:'Cormorant Garamond', Georgia, serif;
-    --serif:'EB Garamond', Georgia, serif;
-    --sans:'Montserrat', Arial, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;display:block}
-  a{color:inherit}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
-
-  /* Header */
-  header{position:sticky;top:0;z-index:20;background:rgba(251,249,245,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:78px}
-  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .logo b{font-family:var(--serif-d);font-weight:500;font-size:34px;letter-spacing:.04em}
-  .logo span{font-family:var(--sans);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);border-left:1px solid var(--gold-soft);padding-left:12px;line-height:1.5}
-  nav ul{list-style:none;display:flex;gap:34px}
-  nav a{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;transition:.2s}
-  nav a:hover,nav a.active{color:var(--ink);border-bottom-color:var(--gold)}
-  .menu-btn{display:none;background:none;border:0;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
-
-  /* Common */
-  .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
-  .eyebrow i{font-style:normal;color:var(--muted)}
-  h1,h2,h3{font-family:var(--serif-d);font-weight:400;line-height:1.12}
-  .rule{width:56px;height:1px;background:var(--gold);margin:22px 0 28px}
-  section{padding:96px 0}
-
-  /* Hero */
-  .hero{padding:110px 0 70px;border-bottom:1px solid var(--line)}
-  .hero h1{font-size:clamp(44px,6vw,72px);margin-top:18px;max-width:14ch}
-  .hero p.lead{font-size:22px;line-height:1.6;max-width:62ch;color:var(--ink)}
-
-  /* Firm */
-  .firm-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:64px;align-items:start}
-  .firm-grid h2{font-size:clamp(32px,4vw,44px)}
-  .firm-body p{margin-bottom:20px;color:#2c3242}
-  .firm-body p:first-child::first-letter{font-family:var(--serif-d);float:left;font-size:72px;line-height:.85;padding:6px 10px 0 0;color:var(--gold)}
-
-  /* Values */
-  .values{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--gold-soft)}
-  .val{padding:34px 34px 10px 0}
-  .val+.val{padding-left:34px;border-left:1px solid var(--line)}
-  .val h3{font-size:28px;margin-bottom:12px}
-  .val p{color:var(--muted);font-size:17px}
-
-  /* People */
-  .people-head{max-width:760px;margin-bottom:64px}
-  .people-head h2{font-size:clamp(34px,4.4vw,50px)}
-  .people-head p{color:var(--muted)}
-  .person{display:grid;grid-template-columns:300px 1fr;gap:60px;padding:64px 0;border-top:1px solid var(--line)}
-  .person:last-child{border-bottom:1px solid var(--line)}
-  .photo{aspect-ratio:594/742;overflow:hidden;background:var(--sand)}
-  .photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
-  .meta{margin-top:26px}
-  .meta .role{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-  .meta .sub{font-style:italic;color:var(--muted);font-size:16px;margin-top:4px}
-  .meta h4{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin:26px 0 8px}
-  .meta ul{list-style:none;border-top:1px solid var(--line)}
-  .meta li{font-size:15.5px;padding:7px 0 7px 16px;border-bottom:1px solid var(--line);position:relative;line-height:1.4}
-  .meta li::before{content:"–";position:absolute;left:0;color:var(--gold)}
-  .bio h3{font-size:clamp(36px,4vw,50px)}
-  .bio p{margin-bottom:18px;color:#2c3242}
-  blockquote{margin-top:34px;padding-top:26px;border-top:1px solid var(--gold-soft);font-family:var(--serif-d);font-style:italic;font-size:26px;line-height:1.4;color:var(--ink);position:relative}
-  blockquote::before{content:"\201C";font-size:60px;color:var(--gold);position:absolute;top:2px;left:-4px;line-height:1;opacity:.7}
-  blockquote span{display:block;padding-left:30px}
-
-  /* Forums */
-  .forums{background:var(--ink);color:#e9e4da}
-  .forums .eyebrow i{color:#9aa0ad}
-  .forums h2{font-size:clamp(34px,4.4vw,50px);color:#fff}
-  .forums .intro{color:#b9bcc6;max-width:70ch}
-  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:52px}
-  .fgrid h4{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);padding-bottom:12px;border-bottom:1px solid rgba(217,199,167,.35);margin-bottom:10px}
-  .fgrid ul{list-style:none}
-  .fgrid li{font-size:16px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.4}
-  .fgrid li b{font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:.14em;color:#fff;display:block}
-  .fgrid li small{color:#9aa0ad;font-size:14px}
-
-  /* CTA + footer */
-  .cta{text-align:center}
-  .cta h2{font-size:clamp(32px,4vw,46px)}
-  .cta p{color:var(--muted);max-width:56ch;margin:16px auto 32px}
-  .btn{display:inline-block;font-family:var(--sans);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:16px 34px;background:var(--ink);color:#fff;transition:.2s}
-  .btn:hover{background:var(--gold)}
-  footer{border-top:1px solid var(--line);padding:48px 0 40px;font-size:15px;color:var(--muted)}
-  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
-  footer nav ul{gap:24px;flex-wrap:wrap}
-  footer .note{margin-top:28px;font-size:14px;max-width:80ch}
-
-  @media (max-width:900px){
-    .firm-grid,.person{grid-template-columns:1fr;gap:34px}
-    .person .side{max-width:340px}
-    .vals{grid-template-columns:1fr}
-    .val,.val+.val{padding:28px 0 6px;border-left:0;border-bottom:1px solid var(--line)}
-    .fgrid{grid-template-columns:1fr 1fr}
-    section{padding:72px 0}
-    .menu-btn{display:block}
-    header nav{display:none;position:absolute;top:78px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line)}
-    header nav.open{display:block}
-    header nav ul{flex-direction:column;gap:0;padding:10px 28px 20px}
-    header nav a{display:block;padding:12px 0}
-  }
-  @media (max-width:560px){ .fgrid{grid-template-columns:1fr} body{font-size:17px} }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -137,7 +22,7 @@
 <header>
   <div class="wrap bar">
     <a class="logo" href="index.html#home"><b>SVS</b><span>Law<br>Offices</span></a>
-    <button class="menu-btn" onclick="document.querySelector('header nav').classList.toggle('open')">Menu</button>
+    <button class="menu-btn" aria-label="Toggle menu" onclick="document.querySelector('header nav').classList.toggle('open')">Menu</button>
     <nav>
       <ul>
         <li><a href="index.html#home">Home</a></li>
@@ -153,7 +38,7 @@
 <main id="about-us">
 
   <!-- Hero -->
-  <section class="hero">
+  <section class="au-hero">
     <div class="wrap">
       <div class="eyebrow">About Us</div>
       <h1>About SVS Law Offices</h1>
@@ -170,7 +55,7 @@
         <h2 style="margin-top:16px">Litigation and advisory, led personally by a partner.</h2>
         <div class="rule"></div>
       </div>
-      <div class="firm-body">
+      <div class="firm-body dropcap">
         <p>Our work spans both litigation and advisory: from disputes that must be fought to their conclusion, to the quieter counsel that prevents a dispute from arising at all. The firm advises a diverse base of clients, from individuals and family enterprises to companies and institutional bodies, and prides itself on being a single, trusted point of contact across the full life of an engagement.</p>
         <p>Every matter is led personally by a partner. Whatever its size, it receives the same preparation, the same candour and the same care. Our approach is deliberately unhurried at the desk and decisive in the courtroom: matters are researched thoroughly, risks are mapped honestly, and clients are counselled on the path that genuinely serves their interest rather than the one that merely prolongs a file.</p>
         <p>The firm brings together seasoned counsel and a new generation of lawyers, drawing on deep, subject-specific expertise across its partnership. This allows the firm to move fluidly between the trial court and the appellate forum, and between the negotiating table and the tribunal, offering clients considered, commercially aware advice at every stage.</p>
@@ -205,7 +90,7 @@
     <div class="wrap">
       <div class="people-head">
         <div class="eyebrow"><i>02</i> The People</div>
-        <h2 style="margin-top:16px">Our Partners</h2>
+        <h2>Our Partners</h2>
         <div class="rule"></div>
         <p>The strength of the firm lies in the individual standing of its members. Each partner leads their own matters and brings a distinct area of depth, from real estate, civil and criminal litigation to energy law, insolvency, arbitration and white-collar defence.</p>
       </div>
@@ -310,7 +195,7 @@
   </section>
 
   <!-- Courts & Forums -->
-  <section class="forums">
+  <section class="dark">
     <div class="wrap">
       <div class="eyebrow"><i>03</i> Where We Appear</div>
       <h2 style="margin-top:16px">Courts &amp; Forums</h2>
@@ -388,8 +273,8 @@
         </ul>
       </nav>
     </div>
-    <p class="note">As per the rules of the Bar Council of India, SVS Law Offices does not solicit work or advertise. The content of this website is for general information only and does not constitute legal advice.</p>
-    <p class="note" style="margin-top:10px">© SVS Law Offices. All rights reserved.</p>
+    <p class="note-text">As per the rules of the Bar Council of India, SVS Law Offices does not solicit work or advertise. The content of this website is for general information only and does not constitute legal advice.</p>
+    <p class="note-text" style="margin-top:10px">© SVS Law Offices. All rights reserved.</p>
   </div>
 </footer>
 
