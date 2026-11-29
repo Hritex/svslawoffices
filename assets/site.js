@@ -1,27 +1,24 @@
 /* SVS Law Offices — shared behaviour for every page:
-   1) Bar Council disclaimer, shown once and then remembered
+   1) Bar Council disclaimer, shown on every visit (see REMEMBER below)
    2) mobile menu  3) footer year
    Load in <head>:  <script src="assets/site.js"></script> */
 (function () {
   'use strict';
 
-  var KEY  = 'svs_disclaimer_v1'; // change the version (v2...) to ask every visitor again
-  var DAYS = 30;                  // how long an acceptance is remembered
+  // How the disclaimer is remembered:
+  //   'never'   -> shown on EVERY page load, nothing is stored   (current setting)
+  //   'session' -> shown once per browser tab; asked again in a new tab/visit
+  var REMEMBER = 'session';
+  var KEY  = 'svs_disclaimer_v1';
   var root = document.documentElement;
-  var memory = null;              // last-resort fallback if browser storage is blocked
 
   function accepted() {
-    var raw = null;
-    try { raw = localStorage.getItem(KEY); } catch (e) {}
-    if (!raw) { try { raw = sessionStorage.getItem(KEY); } catch (e) {} }
-    var t = parseInt(raw || memory, 10);
-    return !!t && (Date.now() - t) < DAYS * 864e5;
+    if (REMEMBER !== 'session') return false;
+    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
   }
   function remember() {
-    var now = String(Date.now());
-    memory = now;
-    try { localStorage.setItem(KEY, now); }
-    catch (e) { try { sessionStorage.setItem(KEY, now); } catch (e2) {} }
+    if (REMEMBER !== 'session') return;
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   }
 
   // Runs immediately (script is in <head>) so the page never flashes before the modal.
@@ -123,6 +120,11 @@
       window.addEventListener('resize', function () { if (window.innerWidth > 900) setOpen(false); });
     }
   }
+
+  // Back/forward button can restore a cached page: show the disclaimer again.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !accepted()) { root.classList.add('disc-pending'); openDisclaimer(); }
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
